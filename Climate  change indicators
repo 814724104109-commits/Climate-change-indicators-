@@ -1,0 +1,41 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Step 1: Create dataset inside the code
+data = {
+    "Year": [2000, 2005, 2010, 2015, 2020, 2024],
+    "Global_Temperature_Anomaly(C)": [0.42, 0.52, 0.63, 0.87, 1.02, 1.12],
+    "CO2_Concentration(ppm)": [369.55, 379.80, 389.90, 400.83, 412.50, 419.30],
+    "Sea_Level_Change(mm)": [12.4, 16.7, 22.1, 28.4, 35.2, 39.7]
+}
+
+# Step 2: Convert to DataFrame
+df = pd.DataFrame(data)
+
+# Step 3: Save dataset as CSV (this line creates the file automatically)
+df.to_csv("climate_indicators.csv", index=False)
+
+# Step 4: Read the CSV file (now it exists, so no error)
+data = pd.read_csv("climate_indicators.csv")
+
+# Step 5: Display Dataset
+print("✅ Dataset Loaded Successfully:\n")
+print(data)
+
+# Step 6: Plot Global Temperature Anomaly
+plt.figure(figsize=(8, 5))
+plt.plot(data["Year"], data["Global_Temperature_Anomaly(C)"], marker='o', color='blue')
+plt.title("Global Temperature Anomaly Over Years")
+plt.xlabel("Year")
+plt.ylabel("Temperature Anomaly (°C)")
+plt.grid(True)
+plt.show()
+
+# Step 7: Plot CO2 Concentration
+plt.figure(figsize=(8, 5))
+plt.plot(data["Year"], data["CO2_Concentration(ppm)"], marker='o', color='red')
+plt.title("CO2 Concentration Over Years")
+plt.xlabel("Year")
+plt.ylabel("CO2 Concentration (ppm)")
+plt.grid(True)
+plt.show()
